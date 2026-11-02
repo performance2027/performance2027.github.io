@@ -1,0 +1,28 @@
+{
+  "name": "performance2027",
+  "type": "module",
+  "private": true,
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check",
+    "format": "prettier --write src astro.config.mjs package.json tsconfig.json .prettierrc.json README.md .github/workflows .vscode",
+    "format:check": "prettier --check src astro.config.mjs package.json tsconfig.json .prettierrc.json README.md .github/workflows .vscode",
+    "verify": "npm run check && npm run format:check && npm run build"
+  },
+  "dependencies": {
+    "astro": "^7.4.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "prettier": "^3.9.10",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^6.0.3"
+  }
+}
