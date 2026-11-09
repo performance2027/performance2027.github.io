@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import { event } from '../data/site';
+---
+
+<BaseLayout title="Venue">
+  <PageIntro title="Venue" lead="Where Performance 2027 will take place." />
+  <div class="container page-body">
+    <dl class="facts panel">
+      <div>
+        <dt>City</dt>
+        <dd>{event.location}</dd>
+      </div>
+      <div>
+        <dt>Venue</dt>
+        <dd>
+          <StatusBadge kind="tba" />
+        </dd>
+      </div>
+    </dl>
+  </div>
+</BaseLayout>
+
+<style>
+  .facts {
+    display: grid;
+    gap: var(--space-5);
+    max-width: 44rem;
+    margin: 0;
+  }
+
+  .facts div {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    align-items: baseline;
+    gap: var(--space-4);
+  }
+
+  .facts div + div {
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border);
+  }
+
+  dt {
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  dd {
+    margin: 0;
+    font-size: var(--step-1);
+    font-weight: 600;
+  }
+</style>

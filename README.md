@@ -13,3 +13,14 @@ In VS Code, accept the recommended extensions, then use **Terminal → Run Task*
 - **Website: Verify** – type check, format check and build.
 
 Equivalent commands: `npm run dev`, `npm run build && npm run preview`, `npm run verify`.
+
+## Updating site content
+
+Confirmed conference facts, page status, updates and past editions live in `src/data/site.ts`. Only add information the organisers have approved; never fill gaps from previous editions.
+
+While information is pending, pages show it visibly:
+
+- **Coming soon**: a whole section is not available yet (`status: 'pending'`).
+- **TBA**: a single value, such as the venue, is not confirmed yet.
+
+To publish a section, fill in its page under `src/pages/`, then change its `status` in `src/data/site.ts` so the Home card no longer shows "Coming soon".

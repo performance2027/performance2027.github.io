@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+---
+
+<BaseLayout title="Page not found">
+  <PageIntro
+    title="Page not found"
+    lead="The page you are looking for does not exist or has moved."
+  />
+  <div class="container page-body">
+    <p>
+      <a href="/">Go to the Performance 2027 home page</a>
+    </p>
+  </div>
+</BaseLayout>

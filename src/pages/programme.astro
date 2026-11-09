@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Notice from '../components/Notice.astro';
+---
+
+<BaseLayout title="Programme">
+  <PageIntro
+    title="Programme"
+    lead="The Performance 2027 conference programme will be published here."
+  />
+  <div class="container page-body">
+    <Notice>
+      The programme has not been published yet. Please check back on this page.
+    </Notice>
+  </div>
+</BaseLayout>

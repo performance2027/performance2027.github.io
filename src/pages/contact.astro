@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Notice from '../components/Notice.astro';
+import { event, pastEditions } from '../data/site';
+---
+
+<BaseLayout title="Contact">
+  <PageIntro
+    title="Contact"
+    lead="How to reach the Performance 2027 organisers, and earlier editions of the series."
+  />
+  <div class="container page-body">
+    <Notice>
+      Contact details have not been published yet. Please check back on this
+      page.
+    </Notice>
+
+    <section class="panel" aria-labelledby="past-title">
+      <h2 id="past-title">Past editions</h2>
+      <p class="muted intro">
+        Earlier editions of the {event.seriesName} conference.
+      </p>
+      <ul class="past">
+        {pastEditions.map((edition) => (
+          <li>
+            <span class="past-year">{edition.year}</span>
+            <span>
+              <a href={edition.url}>{edition.city}</a>
+              {edition.note && <span class="muted"> ({edition.note})</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  section {
+    max-width: 44rem;
+  }
+
+  .intro {
+    margin-top: var(--space-2);
+  }
+
+  .past {
+    list-style: none;
+    margin-top: var(--space-4);
+  }
+
+  .past li {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    gap: var(--space-4);
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--border);
+  }
+
+  .past-year {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+</style>
