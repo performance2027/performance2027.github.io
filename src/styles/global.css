@@ -43,8 +43,13 @@
   --header-height: 4rem;
 }
 
+/*
+ * Dark tokens apply when the system prefers dark and the visitor has not
+ * chosen light, or when the visitor has chosen dark (data-theme on <html>).
+ */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
     --bg: #0f1115;
     --bg-subtle: #161920;
     --surface: #14171d;
@@ -58,6 +63,26 @@
     --focus: #8fa6ff;
     --grid-dot: rgb(236 238 242 / 0.08);
   }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f1115;
+  --bg-subtle: #161920;
+  --surface: #14171d;
+  --text: #eceef2;
+  --text-muted: #a3a9b6;
+  --border: #262a33;
+  --border-strong: #353a45;
+  --accent: #8fa6ff;
+  --accent-hover: #b3c2ff;
+  --accent-soft: #1b2240;
+  --focus: #8fa6ff;
+  --grid-dot: rgb(236 238 242 / 0.08);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
 }
 
 /* Base ------------------------------------------------------------------ */
