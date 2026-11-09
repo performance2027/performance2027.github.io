@@ -2,23 +2,39 @@
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { getImage } from 'astro:assets';
+import heroImage from '../assets/madrid-metropolis.jpg';
 import { event } from '../data/site';
 
 interface Props {
   /** Page title; omitted on Home. */
   title?: string;
   description?: string;
+  /** Exclude the page from search engines (used by the 404 page). */
+  noindex?: boolean;
 }
 
 const {
   title,
   description = `${event.seriesName} ${event.year}: ${event.symposium}. ${event.location}, ${event.year}.`,
+  noindex = false,
 } = Astro.props;
 
 const fullTitle = title
   ? `${title} · ${event.name}`
   : `${event.name} · ${event.location}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// Social preview image (1200x630), generated at build time from the hero photo.
+const socialImage = await getImage({
+  src: heroImage,
+  width: 1200,
+  height: 630,
+  fit: 'cover',
+  position: 'top',
+  format: 'jpg',
+});
+const socialImageUrl = new URL(socialImage.src, Astro.site);
 ---
 
 <!doctype html>
@@ -32,6 +48,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         let theme = null;
         try {
           theme = localStorage.getItem('theme');
+          // Storage works: reveal the theme control without waiting for scripts.
+          document.documentElement.dataset.themeStorage = '';
         } catch {}
         if (theme === 'light' || theme === 'dark') {
           document.documentElement.dataset.theme = theme;
@@ -41,7 +59,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="generator" content={Astro.generator} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <link rel="canonical" href={canonical} />
+    )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta
@@ -58,6 +80,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={event.name} />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:image" content={socialImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Metrópolis building in Madrid" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <a class="skip-link" href="#content">

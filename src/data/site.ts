@@ -97,7 +97,7 @@ export const sections: NavItem[] = [
     label: 'Venue',
     href: '/venue/',
     status: 'partial',
-    summary: 'Madrid, Spain.',
+    summary: `${event.location}.`,
     tba: 'Venue',
   },
   {

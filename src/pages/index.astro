@@ -37,11 +37,11 @@ const formatDate = (iso: string) =>
           <span>{event.year}</span>
         </p>
         <div class="hero-actions">
-          <a class="button button--primary" href="/call-for-papers/">
-            Call for Papers
+          <a class="button button--primary" href="#whats-coming">
+            What's coming
           </a>
-          <a class="button" href="/contact/">
-            Contact
+          <a class="button" href="/contact/#past-editions">
+            Past editions
           </a>
         </div>
       </div>
@@ -65,7 +65,7 @@ const formatDate = (iso: string) =>
     </div>
   </section>
 
-  <div class="container home-grid">
+  <div class="container home-grid home-grid--intro">
     <section class="panel" aria-labelledby="dates-title">
       <h2 id="dates-title">Important dates</h2>
       <div class="dates-notice">
@@ -74,7 +74,7 @@ const formatDate = (iso: string) =>
       </div>
     </section>
 
-    <section class="panel about" aria-labelledby="about-title">
+    <section class="panel" aria-labelledby="about-title">
       <h2 id="about-title">About the conference</h2>
       <div class="stack">
         {about.map((paragraph) => (
@@ -84,7 +84,11 @@ const formatDate = (iso: string) =>
     </section>
   </div>
 
-  <section class="container block" aria-labelledby="sections-title">
+  <section
+    id="whats-coming"
+    class="container block"
+    aria-labelledby="sections-title"
+  >
     <h2 id="sections-title">What's coming</h2>
     <p class="muted section-lead">
       Each section will be filled in as details are confirmed.
@@ -273,12 +277,8 @@ const formatDate = (iso: string) =>
     margin-top: var(--space-7);
   }
 
-  .about {
-    grid-column: span 1;
-  }
-
   @media (min-width: 900px) {
-    .home-grid:first-of-type {
+    .home-grid--intro {
       grid-template-columns: 2fr 3fr;
     }
   }

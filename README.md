@@ -23,4 +23,6 @@ While information is pending, pages show it visibly:
 - **Coming soon**: a whole section is not available yet (`status: 'pending'`).
 - **TBA**: a single value, such as the venue, is not confirmed yet.
 
+Images must have a verified licence that allows reuse. Store them in `src/assets/`, record author, source and licence in `src/data/site.ts`, and show the credit next to the image.
+
 To publish a section, fill in its page under `src/pages/`, then change its `status` in `src/data/site.ts` so the Home card no longer shows "Coming soon".
