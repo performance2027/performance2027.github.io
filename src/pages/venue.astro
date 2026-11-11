@@ -1,27 +1,21 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageIntro from '../components/PageIntro.astro';
+import SectionPage from '../components/SectionPage.astro';
 import StatusBadge from '../components/StatusBadge.astro';
 import { event } from '../data/site';
 ---
 
-<BaseLayout title="Venue" description="Where Performance 2027 will take place.">
-  <PageIntro title="Venue" lead="Where Performance 2027 will take place." />
-  <div class="container page-body">
-    <dl class="facts panel">
-      <div>
-        <dt>City</dt>
-        <dd>{event.location}</dd>
-      </div>
-      <div>
-        <dt>Venue</dt>
-        <dd>
-          <StatusBadge kind="tba" />
-        </dd>
-      </div>
-    </dl>
-  </div>
-</BaseLayout>
+<SectionPage id="venue">
+  <dl class="facts panel">
+    <div>
+      <dt>City</dt>
+      <dd>{event.location}</dd>
+    </div>
+    <div>
+      <dt>Venue</dt>
+      <dd>{event.venue ?? <StatusBadge kind="tba" />}</dd>
+    </div>
+  </dl>
+</SectionPage>
 
 <style>
   .facts {

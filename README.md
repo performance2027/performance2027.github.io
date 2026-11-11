@@ -16,13 +16,24 @@ Equivalent commands: `npm run dev`, `npm run build && npm run preview`, `npm run
 
 ## Updating site content
 
-Confirmed conference facts, page status, updates and past editions live in `src/data/site.ts`. Only add information the organisers have approved; never fill gaps from previous editions.
+Organisers edit the site through GitHub's website, without installing anything: see the [editing guide](docs/editing-guide.md). In short:
 
-While information is pending, pages show it visibly:
+- All editable text and facts live in plain files under `src/content/`: one Markdown file per section page, YAML files for event facts and the Home text, and one file per update and per past edition.
+- Only facts the organisers have confirmed are published. A section with `status: pending` shows "Coming soon" and publishes none of its draft text; a single value left empty, such as the venue, shows "TBA".
+- Every change goes through a pull request. The build checks each content file and fails, naming the file and field, if something is wrong, so a broken change is never published.
 
-- **Coming soon**: a whole section is not available yet (`status: 'pending'`).
-- **TBA**: a single value, such as the venue, is not confirmed yet.
+## Developer notes
 
-Images must have a verified licence that allows reuse. Store them in `src/assets/`, record author, source and licence in `src/data/site.ts`, and show the credit next to the image.
+- Content schemas are in `src/content.config.ts` (Astro content collections, https://docs.astro.build/en/guides/content-collections/). Adding a new kind of content means adding a collection there and a folder under `src/content/`.
+- `src/data/site.ts` reads the collections and exports them, ordered and derived (for example the Venue "TBA"), to pages and components. It holds no content itself.
+- Inner section pages render through `src/components/SectionPage.astro`; page-specific blocks go in its slot.
+- `src/content/` is excluded from the Prettier check, so cosmetic differences in organiser edits never fail `npm run verify`; schema errors still do.
+- Images must have a verified licence that allows reuse. Store them in `src/assets/`, record author, source and licence in `src/content/settings/home.yaml` (or the relevant content file), and show the credit next to the image.
 
-To publish a section, fill in its page under `src/pages/`, then change its `status` in `src/data/site.ts` so the Home card no longer shows "Coming soon".
+## Possible future improvements
+
+- **Editing screen with forms.** A Git-based CMS such as Pages CMS (https://pagescms.org/docs/) could give organisers a form for each content file. Because the content already lives in plain files under `src/content/`, it could be added later with a configuration file and without moving any content. Check first:
+  - cost of the hosted service;
+  - whether edits commit to a chosen branch or open pull requests;
+  - whether each editor needs their own GitHub account;
+  - the write access to this repository that its GitHub App needs.
