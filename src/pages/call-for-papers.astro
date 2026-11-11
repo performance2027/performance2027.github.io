@@ -1,21 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageIntro from '../components/PageIntro.astro';
-import Notice from '../components/Notice.astro';
+import SectionPage from '../components/SectionPage.astro';
 ---
 
-<BaseLayout
-  title="Call for Papers"
-  description="Information on submitting papers to Performance 2027 will be published here."
->
-  <PageIntro
-    title="Call for Papers"
-    lead="Information on submitting papers to Performance 2027 will be published here."
-  />
-  <div class="container page-body">
-    <Notice>
-      The call for papers has not been published yet. Please check back on this
-      page.
-    </Notice>
-  </div>
-</BaseLayout>
+<SectionPage id="call-for-papers" />

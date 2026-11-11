@@ -1,21 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageIntro from '../components/PageIntro.astro';
-import Notice from '../components/Notice.astro';
+import SectionPage from '../components/SectionPage.astro';
 ---
 
-<BaseLayout
-  title="Organisation"
-  description="The people organising Performance 2027 will be listed here."
->
-  <PageIntro
-    title="Organisation"
-    lead="The people organising Performance 2027 will be listed here."
-  />
-  <div class="container page-body">
-    <Notice>
-      Organisation details have not been announced yet. Please check back on
-      this page.
-    </Notice>
-  </div>
-</BaseLayout>
+<SectionPage id="organisation" />

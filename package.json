@@ -12,8 +12,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
-    "format": "prettier --write src astro.config.mjs package.json tsconfig.json .prettierrc.json README.md .github/workflows .vscode",
-    "format:check": "prettier --check src astro.config.mjs package.json tsconfig.json .prettierrc.json README.md .github/workflows .vscode",
+    "format": "prettier --write src astro.config.mjs package.json tsconfig.json .prettierrc.json README.md docs .github/workflows .vscode",
+    "format:check": "prettier --check src astro.config.mjs package.json tsconfig.json .prettierrc.json README.md docs .github/workflows .vscode",
     "verify": "npm run check && npm run format:check && npm run build"
   },
   "dependencies": {

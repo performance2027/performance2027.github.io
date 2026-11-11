@@ -1,0 +1,58 @@
+---
+/**
+ * Inner section page built from `src/content/pages/<id>.md`.
+ *
+ * - `pending`: shows the "Coming soon" notice and never renders the body, so
+ *   draft text can wait in the file without being published.
+ * - `partial` / `available`: renders the body, plus the notice if present.
+ *
+ * Page-specific blocks (Venue facts, Contact past editions) go in the slot.
+ */
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from './PageIntro.astro';
+import Notice from './Notice.astro';
+import { getPage } from '../data/site';
+
+interface Props {
+  /** File name in `src/content/pages/`, without `.md`. */
+  id: string;
+}
+
+const entry = await getPage(Astro.props.id);
+const { title, lead, status, notice } = entry.data;
+const pending = status === 'pending';
+
+const noticeText = pending
+  ? (notice ??
+    `${title} information has not been published yet. Please check back on this page.`)
+  : notice;
+const hasBody = !pending && Boolean(entry.body?.trim());
+const { Content } = hasBody ? await render(entry) : { Content: null };
+---
+
+<BaseLayout title={title} description={lead}>
+  <PageIntro title={title} lead={lead} />
+  <div class="container page-body">
+    {noticeText && (
+      <Notice showBadge={status !== 'available'}>{noticeText}</Notice>
+    )}
+    {Content && (
+      <div class="page-content stack">
+        <Content />
+      </div>
+    )}
+    <slot />
+  </div>
+</BaseLayout>
+
+<style>
+  .page-content {
+    max-width: 44rem;
+  }
+
+  .page-content :global(ul),
+  .page-content :global(ol) {
+    padding-left: 1.25em;
+  }
+</style>

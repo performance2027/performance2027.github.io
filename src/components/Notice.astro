@@ -3,13 +3,15 @@ import StatusBadge from './StatusBadge.astro';
 
 interface Props {
   kind?: 'soon' | 'tba';
+  /** Hide the badge, for a notice on a fully available page. */
+  showBadge?: boolean;
 }
 
-const { kind = 'soon' } = Astro.props;
+const { kind = 'soon', showBadge = true } = Astro.props;
 ---
 
 <div class="notice panel">
-  <StatusBadge kind={kind} />
+  {showBadge && <StatusBadge kind={kind} />}
   <p>
     <slot />
   </p>
