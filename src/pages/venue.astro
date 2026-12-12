@@ -1,6 +1,7 @@
 ---
 import SectionPage from '../components/SectionPage.astro';
 import StatusBadge from '../components/StatusBadge.astro';
+import EventLocation from '../components/EventLocation.astro';
 import { event } from '../data/site';
 ---
 
@@ -8,7 +9,9 @@ import { event } from '../data/site';
   <dl class="facts panel">
     <div>
       <dt>City</dt>
-      <dd>{event.location}</dd>
+      <dd>
+        <EventLocation />
+      </dd>
     </div>
     <div>
       <dt>Venue</dt>

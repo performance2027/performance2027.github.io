@@ -1,0 +1,16 @@
+---
+/**
+ * "City, Country", with a TBA marker in place of the city while it is not
+ * confirmed (`city` empty in `src/content/settings/event.yaml`).
+ */
+import StatusBadge from './StatusBadge.astro';
+import { event } from '../data/site';
+---
+
+{event.city ? (
+  event.location
+) : (
+  <>
+    <StatusBadge kind="tba" />, {event.country}
+  </>
+)}

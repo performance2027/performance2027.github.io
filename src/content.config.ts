@@ -87,10 +87,10 @@ const event = defineCollection({
   loader: glob({ pattern: 'event.yaml', base: './src/content/settings' }),
   schema: z.strictObject({
     name: z.string().trim().min(1),
-    series: z.string().trim().min(1),
-    seriesName: z.string().trim().min(1),
+    series: optionalText,
+    seriesName: optionalText,
     symposium: z.string().trim().min(1),
-    city: z.string().trim().min(1),
+    city: optionalText,
     country: z.string().trim().min(1),
     year: z.number().int(),
     venue: optionalText,

@@ -49,7 +49,10 @@ const homeData = required(
 
 export const event = {
   ...eventData,
-  location: `${eventData.city}, ${eventData.country}`,
+  /** "City, Country", or just the country while the city is not confirmed. */
+  location: eventData.city
+    ? `${eventData.city}, ${eventData.country}`
+    : eventData.country,
 };
 
 export const about = homeData.about;

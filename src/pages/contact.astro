@@ -13,7 +13,9 @@ import { event, pastEditions } from '../data/site';
   <section id="past-editions" class="panel" aria-labelledby="past-title">
     <h2 id="past-title">Past editions</h2>
     <p class="muted intro">
-      Earlier editions of the {event.seriesName} conference.
+      {event.seriesName
+        ? `Earlier editions of the ${event.seriesName} conference.`
+        : 'Earlier editions of the conference.'}
     </p>
     <ul class="past">
       {pastEditions.map((edition) => (

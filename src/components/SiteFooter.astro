@@ -6,7 +6,9 @@ import { event, pastEditions } from '../data/site';
   <div class="container footer-inner">
     <div class="footer-brand">
       <p class="footer-name">{event.name}</p>
-      <p class="muted">Part of the {event.seriesName} conference series.</p>
+      {event.seriesName && (
+        <p class="muted">Part of the {event.seriesName} conference series.</p>
+      )}
     </div>
     <nav aria-label="Past editions">
       <p class="eyebrow">Past editions</p>

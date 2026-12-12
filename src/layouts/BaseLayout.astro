@@ -16,7 +16,7 @@ interface Props {
 
 const {
   title,
-  description = `${event.seriesName} ${event.year}: ${event.symposium}. ${event.location}, ${event.year}.`,
+  description = `${event.seriesName ? `${event.seriesName} ${event.year}` : event.name}: ${event.symposium}. ${event.location}, ${event.year}.`,
   noindex = false,
 } = Astro.props;
 

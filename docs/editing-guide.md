@@ -76,15 +76,20 @@ and change only the value. Lines starting with `#` are notes for editors and
 never appear on the site.
 
 ```yaml
-city: Madrid
+series:
+seriesName:
+city:
 country: Spain
 year: 2027
 venue:
 contactEmail: performance2027conf@gmail.com
 ```
 
-`venue:` with nothing after it means the venue is not confirmed, so the site
-shows "TBA". `contactEmail` is the address shown on the Contact page. The site
+`city:` or `venue:` with nothing after it means that value is not confirmed,
+so the site shows "TBA" for it. `series` (the small label above the title on
+Home) and `seriesName` (used in the footer, the Contact page and the page
+description) name the organising body. Leave them empty while it is not
+confirmed: the site then leaves those parts out, with no "TBA". `contactEmail` is the address shown on the Contact page. The site
 protects it from spam bots automatically, so write it plainly; leave it empty
 to show no address. In `home.yaml`, each "About" paragraph is a line starting with
 `- ` under `about:`, indented by two spaces.
