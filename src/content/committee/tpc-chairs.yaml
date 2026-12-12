@@ -1,0 +1,14 @@
+# Committee role. Members appear on the Organisation page in the order below,
+# as "Name (Affiliation)". Give institutions only, without the country.
+role: TPC Chairs
+order: 2
+members:
+  - name: Weina Wang
+    affiliations:
+      - Carnegie Mellon University
+  - name: Andrea Marin
+    affiliations:
+      - University of Venice
+  - name: Tuan Phung-Duc
+    affiliations:
+      - University of Tsukuba

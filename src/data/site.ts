@@ -105,6 +105,17 @@ export const pastEditions: PastEdition[] = (await getCollection('pastEditions'))
   .map(({ data }) => data)
   .sort((a, b) => b.year - a.year);
 
+export interface CommitteeRole {
+  role: string;
+  members: { name: string; affiliations: string[] }[];
+}
+
+/** Roles by `order`; members keep the order written in each file. */
+export const committee: CommitteeRole[] = (await getCollection('committee'))
+  .map(({ data }) => data)
+  .sort((a, b) => a.order - b.order)
+  .map(({ role, members }) => ({ role, members }));
+
 /** Content entry for an inner page, used by `SectionPage.astro`. */
 export const getPage = async (id: string) =>
   required(await getEntry('pages', id), `src/content/pages/${id}.md`);

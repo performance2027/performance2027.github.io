@@ -1,8 +1,7 @@
 ---
 title: Organisation
-lead: The people organising Performance 2027 will be listed here.
-status: pending
-summary: The people organising the conference will be listed here.
+lead: The organising committee of Performance 2027.
+status: available
+summary: The organising committee of the conference.
 order: 3
-notice: Organisation details have not been announced yet. Please check back on this page.
 ---

@@ -1,0 +1,8 @@
+# Committee role. Members appear on the Organisation page in the order below,
+# as "Name (Affiliation)". Give institutions only, without the country.
+role: Web Chair
+order: 4
+members:
+  - name: Christian Carballo Lozano
+    affiliations:
+      - University of the Basque Country

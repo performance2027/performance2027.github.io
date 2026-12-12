@@ -1,0 +1,15 @@
+# Committee role. Members appear on the Organisation page in the order below,
+# as "Name (Affiliation)". Give institutions only, without the country.
+role: General Chairs
+order: 1
+members:
+  - name: Vincenzo Mancuso
+    affiliations:
+      - IMDEA Networks
+      - University of Palermo
+  - name: Marco Ajmone Marsan
+    affiliations:
+      - IMDEA Networks
+  - name: Josu Doncel
+    affiliations:
+      - University of the Basque Country

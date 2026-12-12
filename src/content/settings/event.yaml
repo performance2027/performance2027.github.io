@@ -8,3 +8,6 @@ country: Spain
 year: 2027
 # Leave empty until the venue is confirmed; the site then shows "TBA".
 venue:
+# Organisers' email, shown on the Contact page in a form hidden from spam bots.
+# Leave empty to show no address.
+contactEmail: performance2027conf@gmail.com

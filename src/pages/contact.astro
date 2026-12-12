@@ -1,9 +1,15 @@
 ---
 import SectionPage from '../components/SectionPage.astro';
+import ProtectedEmail from '../components/ProtectedEmail.astro';
 import { event, pastEditions } from '../data/site';
 ---
 
 <SectionPage id="contact">
+  {event.contactEmail && (
+    <p class="contact-email">
+      <ProtectedEmail address={event.contactEmail} />
+    </p>
+  )}
   <section id="past-editions" class="panel" aria-labelledby="past-title">
     <h2 id="past-title">Past editions</h2>
     <p class="muted intro">
@@ -24,6 +30,12 @@ import { event, pastEditions } from '../data/site';
 </SectionPage>
 
 <style>
+  .contact-email {
+    font-size: var(--step-1);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
   section {
     max-width: 44rem;
   }

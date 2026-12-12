@@ -1,0 +1,50 @@
+---
+/**
+ * Email address kept out of reach of address harvesters.
+ *
+ * - The address is never written in one piece: "@" sits in its own element,
+ *   so the HTML never contains the address as one plain-text string.
+ * - A hidden ".invalid" decoy (display: none) follows it. Visitors and
+ *   screen readers skip it; a harvester that ignores CSS reads an address on
+ *   a reserved, undeliverable domain (RFC 2606).
+ * - The HTML has no `mailto:` link, nor the word itself: the scheme is kept
+ *   reversed in `data-scheme` (the minifier would fold any constant back into
+ *   "mailto:"). The script below builds the link from it and the visible text
+ *   (`innerText` leaves out the hidden decoy). Without JavaScript the address
+ *   is still shown and copies correctly.
+ */
+interface Props {
+  address: string;
+}
+
+const at = Astro.props.address.lastIndexOf('@');
+const user = Astro.props.address.slice(0, at);
+const domain = Astro.props.address.slice(at + 1);
+---
+
+<a class="protected-email" data-scheme=":otliam">
+  {user}
+  <span>@</span>
+  {domain}
+  <span class="decoy" aria-hidden="true">
+    .invalid
+  </span>
+</a>
+
+<script>
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(
+    'a.protected-email',
+  )) {
+    const scheme = [...(link.dataset.scheme ?? '')].reverse().join('');
+    const address = link.innerText.trim();
+    link.href = scheme + address;
+    // Gives assistive technology the address as one name, "@" included.
+    link.setAttribute('aria-label', address);
+  }
+</script>
+
+<style>
+  .decoy {
+    display: none;
+  }
+</style>

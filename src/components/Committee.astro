@@ -1,0 +1,48 @@
+---
+/**
+ * Organising committee from `src/content/committee/`: one heading per role,
+ * then "Name (Affiliation)" per member. Several affiliations are joined as
+ * "A and B" / "A, B, and C".
+ */
+import { committee } from '../data/site';
+
+const listFormat = new Intl.ListFormat('en', {
+  style: 'long',
+  type: 'conjunction',
+});
+---
+
+<div class="committee stack">
+  {committee.map(({ role, members }) => (
+    <section>
+      <h2>{role}</h2>
+      <ul>
+        {members.map(({ name, affiliations }) => (
+          <li>
+            {name} ({listFormat.format(affiliations)})
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>
+
+<style>
+  .committee {
+    max-width: 44rem;
+    margin-top: var(--space-6);
+  }
+
+  .committee > * + * {
+    margin-top: var(--space-6);
+  }
+
+  ul {
+    margin-top: var(--space-3);
+    padding-left: 1.25em;
+  }
+
+  li + li {
+    margin-top: var(--space-2);
+  }
+</style>

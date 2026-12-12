@@ -23,9 +23,11 @@ Everything you can edit is in the `src/content` folder.
 | Venue page and its Home card                                 | `src/content/pages/venue.md`           |
 | Contact page                                                 | `src/content/pages/contact.md`         |
 | Conference name, series, city, country, year and venue name  | `src/content/settings/event.yaml`      |
+| Organisers' contact email on the Contact page                | `src/content/settings/event.yaml`      |
 | "About the conference" text and the photo credit on Home     | `src/content/settings/home.yaml`       |
 | Updates on Home (one file per update)                        | `src/content/updates/`                 |
 | Past editions on Home, Contact and the footer (one per year) | `src/content/past-editions/`           |
+| Organising committee on the Organisation page (one per role) | `src/content/committee/`               |
 
 Anything not in this table, such as the page layout, the photo itself or the
 "Important dates" box, needs a developer. Ask the site owner.
@@ -78,10 +80,13 @@ city: Madrid
 country: Spain
 year: 2027
 venue:
+contactEmail: performance2027conf@gmail.com
 ```
 
 `venue:` with nothing after it means the venue is not confirmed, so the site
-shows "TBA". In `home.yaml`, each "About" paragraph is a line starting with
+shows "TBA". `contactEmail` is the address shown on the Contact page. The site
+protects it from spam bots automatically, so write it plainly; leave it empty
+to show no address. In `home.yaml`, each "About" paragraph is a line starting with
 `- ` under `about:`, indented by two spaces.
 
 ### Updates (`src/content/updates/`)
@@ -114,6 +119,35 @@ note: joint with ACM SIGMETRICS
 
 `note` is optional; delete the line if there is none. The newest year is shown
 first.
+
+### Organising committee (`src/content/committee/`)
+
+One file per role, for example `tpc-chairs.yaml`:
+
+```yaml
+role: TPC Chairs
+order: 2
+members:
+  - name: Weina Wang
+    affiliations:
+      - Carnegie Mellon University
+  - name: Andrea Marin
+    affiliations:
+      - University of Venice
+```
+
+- `role`: the heading shown on the Organisation page.
+- `order`: the position of the role on the page (1 comes first).
+- `members`: one entry per person, in the order they should appear. Each
+  person starts with `- name:` and has at least one affiliation, each on its
+  own line starting with `- `, indented by four more spaces. Give the
+  institution only, without the country.
+
+The site shows each person as "Name (Affiliation)" and joins several
+affiliations with "and". To add, remove or correct a person, edit only their
+entry; nothing else needs to change. To add a role, copy an existing file,
+give it a new name and change its contents. The committee is only shown while
+the Organisation page is not `pending`.
 
 ## Coming soon, TBA and status
 

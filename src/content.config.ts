@@ -94,6 +94,10 @@ const event = defineCollection({
     country: z.string().trim().min(1),
     year: z.number().int(),
     venue: optionalText,
+    contactEmail: z.preprocess(
+      blankToAbsent,
+      z.email({ error: 'Use a valid email address.' }).optional(),
+    ),
   }),
 });
 
@@ -131,4 +135,28 @@ const pastEditions = defineCollection({
   }),
 });
 
-export const collections = { pages, event, home, updates, pastEditions };
+/** One file per committee role; members appear in the order written. */
+const committee = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/committee' }),
+  schema: z.strictObject({
+    role: z.string().trim().min(1),
+    order: z.number().int(),
+    members: z
+      .array(
+        z.strictObject({
+          name: z.string().trim().min(1),
+          affiliations: z.array(z.string().trim().min(1)).min(1),
+        }),
+      )
+      .min(1),
+  }),
+});
+
+export const collections = {
+  pages,
+  event,
+  home,
+  updates,
+  pastEditions,
+  committee,
+};
