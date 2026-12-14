@@ -7,7 +7,7 @@ series:
 seriesName:
 symposium: International Symposium on Computer Performance, Modelling, Measurements and Evaluation
 # Leave empty until the host city is confirmed; the site then shows "TBA".
-city:
+city: Madrid
 country: Spain
 year: 2027
 # Leave empty until the venue is confirmed; the site then shows "TBA".

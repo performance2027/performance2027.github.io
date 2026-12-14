@@ -78,7 +78,7 @@ never appear on the site.
 ```yaml
 series:
 seriesName:
-city:
+city: Madrid
 country: Spain
 year: 2027
 venue:
@@ -135,21 +135,23 @@ order: 2
 members:
   - name: Weina Wang
     affiliations:
-      - Carnegie Mellon University
+      - Carnegie Mellon University, USA
   - name: Andrea Marin
     affiliations:
-      - University of Venice
+      - University of Venice, Italy
 ```
 
 - `role`: the heading shown on the Organisation page.
 - `order`: the position of the role on the page (1 comes first).
 - `members`: one entry per person, in the order they should appear. Each
   person starts with `- name:` and has at least one affiliation, each on its
-  own line starting with `- `, indented by four more spaces. Give the
-  institution only, without the country.
+  own line starting with `- `, indented by four more spaces. Give each
+  affiliation as "Institution, Country", for example
+  `IMDEA Networks, Spain`, and write the United States as `USA`.
 
-The site shows each person as "Name (Affiliation)" and joins several
-affiliations with "and". To add, remove or correct a person, edit only their
+The site shows each person as "Name (Affiliation)" and separates several
+affiliations with semicolons, for example "Vincenzo Mancuso (IMDEA Networks,
+Spain; University of Palermo, Italy)". To add, remove or correct a person, edit only their
 entry; nothing else needs to change. To add a role, copy an existing file,
 give it a new name and change its contents. The committee is only shown while
 the Organisation page is not `pending`.

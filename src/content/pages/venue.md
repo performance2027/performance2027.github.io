@@ -1,7 +1,7 @@
 ---
 title: Venue
-lead: Where Performance 2027 will take place.
+lead: The conference will take place in Madrid (Spain). The exact location will be announced soon.
 status: partial
-summary: Spain.
+summary: Madrid, Spain.
 order: 5
 ---
