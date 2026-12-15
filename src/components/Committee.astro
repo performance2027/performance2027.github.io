@@ -1,15 +1,11 @@
 ---
 /**
  * Organising committee from `src/content/committee/`: one heading per role,
- * then "Name (Affiliation)" per member. Several affiliations are joined as
- * "A and B" / "A, B, and C".
+ * then "Name (Affiliation)" per member. Each affiliation is written as
+ * "Institution, Country", so several are separated by semicolons:
+ * "A, Spain; B, Italy".
  */
 import { committee } from '../data/site';
-
-const listFormat = new Intl.ListFormat('en', {
-  style: 'long',
-  type: 'conjunction',
-});
 ---
 
 <div class="committee stack">
@@ -19,7 +15,7 @@ const listFormat = new Intl.ListFormat('en', {
       <ul>
         {members.map(({ name, affiliations }) => (
           <li>
-            {name} ({listFormat.format(affiliations)})
+            {name} ({affiliations.join('; ')})
           </li>
         ))}
       </ul>

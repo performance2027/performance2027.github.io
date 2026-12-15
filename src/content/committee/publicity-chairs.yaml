@@ -1,14 +1,15 @@
 # Committee role. Members appear on the Organisation page in the order below,
-# as "Name (Affiliation)". Give institutions only, without the country.
+# as "Name (Affiliation)". Give each affiliation as Institution, Country
+# (USA for the United States).
 role: Publicity Chairs
 order: 3
 members:
   - name: Diletta Olliaro
     affiliations:
-      - KTH Royal Institute of Technology
+      - KTH Royal Institute of Technology, Sweden
   - name: Ziv Scully
     affiliations:
-      - Cornell University
+      - Cornell University, USA
   - name: Diego Goldsztajn
     affiliations:
-      - Universidad ORT Uruguay
+      - Universidad ORT Uruguay, Uruguay
