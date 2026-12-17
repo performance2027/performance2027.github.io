@@ -1,0 +1,16 @@
+# Committee role. Members appear on the Organisation page in the order below,
+# as "Name (Affiliation)". Give each affiliation as Institution, Country
+# (USA for the United States).
+role: General Chairs
+order: 1
+members:
+  - name: Vincenzo Mancuso
+    affiliations:
+      - IMDEA Networks, Spain
+      - University of Palermo, Italy
+  - name: Marco Ajmone Marsan
+    affiliations:
+      - IMDEA Networks, Spain
+  - name: Josu Doncel
+    affiliations:
+      - University of the Basque Country, Spain

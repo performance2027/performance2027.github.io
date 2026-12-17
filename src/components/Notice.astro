@@ -1,0 +1,32 @@
+---
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  kind?: 'soon' | 'tba';
+  /** Hide the badge, for a notice on a fully available page. */
+  showBadge?: boolean;
+}
+
+const { kind = 'soon', showBadge = true } = Astro.props;
+---
+
+<div class="notice panel">
+  {showBadge && <StatusBadge kind={kind} />}
+  <p>
+    <slot />
+  </p>
+</div>
+
+<style>
+  .notice {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    max-width: 44rem;
+  }
+
+  .notice p {
+    color: var(--text-muted);
+  }
+</style>

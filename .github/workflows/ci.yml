@@ -6,6 +6,12 @@ on:
 permissions:
   contents: read
 
+# A new commit on the same pull request cancels the check still running for
+# the older commit.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify:
     runs-on: ubuntu-latest

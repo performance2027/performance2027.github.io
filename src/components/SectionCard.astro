@@ -1,0 +1,96 @@
+---
+import type { NavItem } from '../data/site';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  item: NavItem;
+}
+
+const { item } = Astro.props;
+---
+
+<li>
+  <a class="card" href={item.href}>
+    <span class="card-top">
+      <span class="card-title">{item.label}</span>
+      <span class="arrow" aria-hidden="true">
+        &rarr;
+      </span>
+    </span>
+    <span class="card-summary">{item.summary}</span>
+    {item.status === 'pending' && <StatusBadge kind="soon" />}
+    {item.tba && (
+      <span class="card-tba">
+        {item.tba} <StatusBadge kind="tba" />
+      </span>
+    )}
+  </a>
+</li>
+
+<style>
+  li {
+    list-style: none;
+    display: flex;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    width: 100%;
+    padding: var(--space-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .card:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    width: 100%;
+  }
+
+  .card-title {
+    font-size: var(--step-1);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .arrow {
+    color: var(--text-muted);
+  }
+
+  .card:hover .arrow {
+    color: var(--accent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .arrow {
+      transition: transform 150ms ease;
+    }
+
+    .card:hover .arrow {
+      transform: translateX(3px);
+    }
+  }
+
+  .card-tba {
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+
+  .card-summary {
+    flex: 1;
+    color: var(--text-muted);
+    font-size: var(--step--1);
+  }
+</style>

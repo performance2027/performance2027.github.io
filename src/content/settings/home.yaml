@@ -1,0 +1,14 @@
+# Standing description of the series, quoted verbatim from the visible home
+# page text of the latest edition, https://performance2026.github.io/ (the
+# same sentence appears, with minor wording differences, on the 2025 and 2023
+# sites). Do not edit or extend it without a source.
+about:
+  - The conference aims to bring together researchers interested in understanding and improving the performance of communication systems through state-of-the-art quantitative models and solution techniques.
+
+# Home hero photograph (owner-selected, licence verified on Wikimedia Commons).
+heroPhoto:
+  alt: The Metrópolis building on the corner of Calle de Alcalá and Gran Vía in Madrid, with its dark dome topped by a winged statue, under a clear blue sky.
+  author: Diego Delso
+  source: https://commons.wikimedia.org/wiki/File:Edificio_Metr%C3%B3polis,_calle_de_Alcal%C3%A1,_Madrid,_Espa%C3%B1a,_2017-05-18,_DD_08.jpg
+  licence: CC BY-SA 4.0
+  licenceUrl: https://creativecommons.org/licenses/by-sa/4.0/

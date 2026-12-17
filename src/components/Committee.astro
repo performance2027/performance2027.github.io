@@ -1,0 +1,44 @@
+---
+/**
+ * Organising committee from `src/content/committee/`: one heading per role,
+ * then "Name (Affiliation)" per member. Each affiliation is written as
+ * "Institution, Country", so several are separated by semicolons:
+ * "A, Spain; B, Italy".
+ */
+import { committee } from '../data/site';
+---
+
+<div class="committee stack">
+  {committee.map(({ role, members }) => (
+    <section>
+      <h2>{role}</h2>
+      <ul>
+        {members.map(({ name, affiliations }) => (
+          <li>
+            {name} ({affiliations.join('; ')})
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>
+
+<style>
+  .committee {
+    max-width: 44rem;
+    margin-top: var(--space-6);
+  }
+
+  .committee > * + * {
+    margin-top: var(--space-6);
+  }
+
+  ul {
+    margin-top: var(--space-3);
+    padding-left: 1.25em;
+  }
+
+  li + li {
+    margin-top: var(--space-2);
+  }
+</style>

@@ -1,0 +1,12 @@
+---
+import SectionPage from '../components/SectionPage.astro';
+import Committee from '../components/Committee.astro';
+import { getPage } from '../data/site';
+
+// A pending page publishes nothing but its notice, committee included.
+const { status } = (await getPage('organisation')).data;
+---
+
+<SectionPage id="organisation">
+  {status !== 'pending' && <Committee />}
+</SectionPage>

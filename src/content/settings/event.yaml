@@ -1,0 +1,17 @@
+# Event facts. Only confirmed facts belong here.
+name: Performance 2027
+# Series label (Home hero) and series name (footer, Contact, page description).
+# Leave both empty while the organising body is not confirmed: the site then
+# leaves those parts out. Example once confirmed: IFIP WG 7.3 / IFIP WG 7.3 Performance
+series:
+seriesName:
+symposium: International Symposium on Computer Performance, Modelling, Measurements and Evaluation
+# Leave empty until the host city is confirmed; the site then shows "TBA".
+city: Madrid
+country: Spain
+year: 2027
+# Leave empty until the venue is confirmed; the site then shows "TBA".
+venue:
+# Organisers' email, shown on the Contact page in a form hidden from spam bots.
+# Leave empty to show no address.
+contactEmail: performance2027conf@gmail.com

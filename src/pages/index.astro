@@ -1,22 +1,362 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionCard from '../components/SectionCard.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import EventLocation from '../components/EventLocation.astro';
+import { Picture } from 'astro:assets';
+import heroImage from '../assets/madrid-metropolis.jpg';
+import {
+  about,
+  event,
+  heroPhoto,
+  homeCards,
+  pastEditions,
+  updates,
+} from '../data/site';
+
+const formatDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Performance 2027</title>
-  </head>
-  <body>
-    <main>
-      <h1>Performance 2027</h1>
-      <p role="note">
-        <strong>Placeholder:</strong> conference information is pending approval
-        and will be published here.
-      </p>
-    </main>
-  </body>
-</html>
+<BaseLayout>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        {event.series && <p class="eyebrow">{event.series}</p>}
+        <h1 id="hero-title">{event.name}</h1>
+        <p class="symposium">{event.symposium}</p>
+        <p class="where">
+          <span>
+            <EventLocation />
+          </span>
+          <span class="dot" aria-hidden="true">
+            ·
+          </span>
+          <span>{event.year}</span>
+        </p>
+        <div class="hero-actions">
+          <a class="button button--primary" href="#whats-coming">
+            What's coming
+          </a>
+          <a class="button" href="/contact/#past-editions">
+            Past editions
+          </a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <Picture
+          src={heroImage}
+          alt={heroPhoto.alt}
+          formats={['avif', 'webp']}
+          widths={[480, 720, 960, 1280, 1600]}
+          sizes="(min-width: 900px) 540px, calc(100vw - 2rem)"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <figcaption>
+          Photo: <a href={heroPhoto.source}>{heroPhoto.author}</a>,{' '}
+          <a href={heroPhoto.licenceUrl} rel="license">
+            {heroPhoto.licence}
+          </a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="container home-grid home-grid--intro">
+    <section class="panel" aria-labelledby="dates-title">
+      <h2 id="dates-title">Important dates</h2>
+      <div class="dates-notice">
+        <StatusBadge kind="soon" />
+        <p class="muted">Important dates will be announced on this site.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="about-title">
+      <h2 id="about-title">About the conference</h2>
+      <div class="stack">
+        {about.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <section
+    id="whats-coming"
+    class="container block"
+    aria-labelledby="sections-title"
+  >
+    <h2 id="sections-title">What's coming</h2>
+    <p class="muted section-lead">
+      Each section will be filled in as details are confirmed.
+    </p>
+    <ul class="cards">
+      {homeCards.map((item) => (
+        <SectionCard item={item} />
+      ))}
+    </ul>
+  </section>
+
+  <div class="container home-grid">
+    <section class="panel" aria-labelledby="updates-title">
+      <h2 id="updates-title">Updates</h2>
+      <ol class="updates">
+        {updates.map((update) => (
+          <li>
+            {update.date ? (
+              <time datetime={update.date}>{formatDate(update.date)}</time>
+            ) : (
+              <span class="update-date">
+                Date <StatusBadge kind="tba" />
+              </span>
+            )}
+            <p>{update.text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="panel" aria-labelledby="past-title">
+      <h2 id="past-title">Past editions</h2>
+      <ul class="past">
+        {pastEditions.map((edition) => (
+          <li>
+            <a href={edition.url}>
+              <span class="past-year">{edition.year}</span>
+              <span>{edition.city}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    background:
+      radial-gradient(var(--grid-dot) 1px, transparent 1px) 0 0 / 22px 22px,
+      var(--bg-subtle);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      var(--bg-subtle) 35%,
+      color-mix(in srgb, var(--bg-subtle) 40%, transparent) 100%
+    );
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+    padding-block: clamp(var(--space-7), 8vw, 6rem);
+  }
+
+  @media (min-width: 900px) {
+    .hero-inner {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-7);
+    }
+  }
+
+  .hero-photo {
+    margin: 0;
+  }
+
+  .hero-photo :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: 68% 50%;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--border);
+  }
+
+  .hero-photo figcaption {
+    margin-top: var(--space-2);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-align: right;
+  }
+
+  .hero-photo figcaption a {
+    color: inherit;
+  }
+
+  .hero-photo figcaption a:hover {
+    color: var(--accent);
+  }
+
+  .hero h1 {
+    margin-top: var(--space-3);
+    font-size: clamp(2.75rem, 1.6rem + 4.5vw, 5rem);
+    font-weight: 750;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .symposium {
+    margin-top: var(--space-5);
+    max-width: 36ch;
+    font-size: var(--step-2);
+    line-height: 1.35;
+    color: var(--text-muted);
+  }
+
+  .where {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+    font-size: var(--step-1);
+    font-weight: 600;
+  }
+
+  .dot {
+    color: var(--accent);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.7em 1.15em;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+    font-size: var(--step--1);
+    text-decoration: none;
+  }
+
+  .button:hover {
+    border-color: var(--text-muted);
+    color: var(--text);
+  }
+
+  .button--primary {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+  }
+
+  .button--primary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+  }
+
+  .home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--space-5);
+    margin-top: var(--space-7);
+  }
+
+  @media (min-width: 900px) {
+    .home-grid--intro {
+      grid-template-columns: 2fr 3fr;
+    }
+  }
+
+  .panel h2 {
+    margin-bottom: var(--space-4);
+  }
+
+  .dates-notice {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .block {
+    margin-top: var(--space-8);
+  }
+
+  .section-lead {
+    margin-top: var(--space-2);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+  }
+
+  .updates {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .updates li {
+    display: grid;
+    gap: var(--space-1);
+    padding-left: var(--space-4);
+    border-left: 2px solid var(--accent);
+  }
+
+  .updates time,
+  .update-date {
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+
+  .past {
+    list-style: none;
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .past a {
+    display: flex;
+    gap: var(--space-4);
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .past li:last-child a {
+    border-bottom: 0;
+  }
+
+  .past a:hover {
+    color: var(--accent);
+  }
+
+  .past-year {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+</style>

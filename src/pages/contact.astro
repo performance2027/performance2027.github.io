@@ -1,0 +1,67 @@
+---
+import SectionPage from '../components/SectionPage.astro';
+import ProtectedEmail from '../components/ProtectedEmail.astro';
+import { event, pastEditions } from '../data/site';
+---
+
+<SectionPage id="contact">
+  {event.contactEmail && (
+    <p class="contact-email">
+      <ProtectedEmail address={event.contactEmail} />
+    </p>
+  )}
+  <section id="past-editions" class="panel" aria-labelledby="past-title">
+    <h2 id="past-title">Past editions</h2>
+    <p class="muted intro">
+      {event.seriesName
+        ? `Earlier editions of the ${event.seriesName} conference.`
+        : 'Earlier editions of the conference.'}
+    </p>
+    <ul class="past">
+      {pastEditions.map((edition) => (
+        <li>
+          <span class="past-year">{edition.year}</span>
+          <span>
+            <a href={edition.url}>{edition.city}</a>
+            {edition.note && <span class="muted"> ({edition.note})</span>}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </section>
+</SectionPage>
+
+<style>
+  .contact-email {
+    font-size: var(--step-1);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  section {
+    max-width: 44rem;
+  }
+
+  .intro {
+    margin-top: var(--space-2);
+  }
+
+  .past {
+    list-style: none;
+    margin-top: var(--space-4);
+  }
+
+  .past li {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    gap: var(--space-4);
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--border);
+  }
+
+  .past-year {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+</style>
