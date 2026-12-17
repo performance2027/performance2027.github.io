@@ -178,21 +178,22 @@ so it no longer says the information is missing.
 
 ### Which branch to use
 
-- **Before launch:** make every change on the `develop` branch. Nothing goes
-  live until the owner launches the site.
-- **After launch:** make changes on the `main` branch. Once the owner merges
-  your change, the live site updates within a few minutes.
+Always start from the `main` branch, the one GitHub opens by default: it holds
+what the live site shows. You never change `main` directly. Each change is
+proposed as a pull request to `main`, and once it is merged the live site
+updates within a few minutes.
 
-GitHub opens the `main` branch by default. Before launch, first open the
-branch menu at the top left of the file list (it shows `main`) and choose
-`develop`.
+If you do not have write access to the repository, GitHub copies the
+repository to your account (a "fork") when you edit a file, and the steps
+below still end in a pull request to `main`.
 
 ### Edit a file
 
 Based on GitHub's guide,
 [Editing files](https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files).
 
-1. On the repository page on GitHub, check the branch (see above), then click
+1. On the repository page on GitHub, check that the branch menu at the top
+   left of the file list shows `main`, then click
    through the folders to the file, for example `src` → `content` → `pages` →
    `programme.md`. GitHub shows the header of a page file as a small table.
 2. Click the pencil icon (**Edit this file**) at the top right of the file. If
@@ -203,11 +204,10 @@ Based on GitHub's guide,
    for example "Add venue name". GitHub may fill in a suggestion after a
    moment; check it, and replace it if it does not describe your change.
 6. Choose **Create a new branch for this commit and start a pull request**.
-   Do not choose to commit directly to the branch. GitHub suggests a name for
-   the new branch; you can keep it.
+   GitHub suggests a name for the new branch; you can keep it. (Without write
+   access, GitHub shows no choice here and uses your fork.)
 7. Click **Propose changes**. On the **Open a pull request** page, check that
-   `base:` shows the right branch (`develop` before launch, `main` after),
-   then click **Create pull request**.
+   `base:` shows `main`, then click **Create pull request**.
 
 ### Add a file
 
@@ -239,8 +239,8 @@ reviews before it is accepted.
    have passed**) or a red cross (**Some checks were not successful**).
 2. The owner reviews the change and, if it is correct and the check is green,
    merges it.
-3. Before launch, a merged change waits in `develop` until launch. After
-   launch, a merged change goes live within a few minutes.
+3. A merged change goes live within a few minutes. GitHub does not allow a
+   pull request to be merged while its check is red.
 
 A change that fails the check is never published: the live site keeps showing
 the last version that passed.

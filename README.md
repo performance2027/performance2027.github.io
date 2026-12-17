@@ -20,7 +20,14 @@ Organisers edit the site through GitHub's website, without installing anything: 
 
 - All editable text and facts live in plain files under `src/content/`: one Markdown file per section page, YAML files for event facts and the Home text, and one file per update and per past edition.
 - Only facts the organisers have confirmed are published. A section with `status: pending` shows "Coming soon" and publishes none of its draft text; a single value left empty, such as the venue, shows "TBA".
-- Every change goes through a pull request. The build checks each content file and fails, naming the file and field, if something is wrong, so a broken change is never published.
+- Every change goes through a pull request to `main`. The build checks each content file and fails, naming the file and field, if something is wrong, so a broken change is never published.
+
+## Publishing
+
+- `main` is the only long-lived branch and is what https://performance2027.github.io/ shows. Every change, content or code, is a pull request into `main`.
+- CI (`.github/workflows/ci.yml`) runs `npm run verify` on each pull request. A ruleset on `main` requires that check to pass, needs no approval, and blocks direct pushes, force pushes and deletion.
+- Merging to `main` runs `.github/workflows/deploy.yml`, which verifies, builds and publishes the site to GitHub Pages. It can also be run by hand from the Actions tab.
+- Dependabot (`.github/dependabot.yml`) opens a monthly pull request into `main` for each npm package or GitHub Action with a newer version. Review and merge them like any other change.
 
 ## Developer notes
 
